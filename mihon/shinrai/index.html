@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>退去費用 事前チェック|EXホーム</title>
+<meta name="description" content="退去費用の目安と、解約の文と、引っ越しのやること表が、登録なしで作れます。">
+<meta name="theme-color" content="#e3edea">
+<link rel="icon" href="img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--yoru:#2d2a68;--yoru2:#46418f;--yuu:#f58b63;--kabe:#fff4e6;--sen:#241d2e;--usui:#6a6076;--line:#067a3a;--waku:2px solid var(--sen)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--sen);background:#fff;line-break:strict}
+h1,h2,.kazu{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.35;text-wrap:balance;word-break:auto-phrase}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--yuu);outline-offset:3px}
+.naka{max-width:600px;margin:auto;padding:0 20px}
+/* 入口 */
+.iri{background:var(--yoru);color:#fff;overflow:hidden}
+.iri .naka{position:relative;padding-top:24px;padding-bottom:0}
+.iri h1{font-size:clamp(25px,8vw,46px);position:relative;z-index:2}
+.nani{margin:10px 0 22px;line-height:1.65;position:relative;z-index:2}.nani b{color:#ffc3a8}
+#hajime{background:#fff;color:var(--sen);border-radius:18px;padding:20px 16px 18px;position:relative;z-index:1}
+#hajime fieldset,.ran{margin-bottom:18px}
+#hajime .erabu{display:grid;grid-template-columns:1fr 1fr}#hajime .erabu span{padding:10px 6px;text-align:center;font-size:15px}
+#hajime .chui{margin-top:10px;text-align:center}
+.mijika{max-width:11em}
+.futatsu{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:end}.futatsu .ire{margin-top:6px;font-weight:500}
+.futatsu>select.ire{margin-top:0}
+.tarinai{color:#b3261e;font-weight:700;margin-bottom:10px}
+.atama{display:grid;grid-template-columns:1fr 128px;gap:0}.atama h1{white-space:nowrap}.atama img{width:178px;margin:26px -26px -58px -24px;align-self:end;justify-self:end;transform:rotate(-5deg)}
+@media(min-width:520px){.atama{grid-template-columns:1fr 200px}.atama img{width:230px;margin:0 -10px -80px 0}}
+/* EXマンの吹き出し */
+.iu{display:flex;align-items:center;gap:14px;margin:8px 0 16px}.iu.migi{flex-direction:row-reverse}
+.iu img{width:128px;height:auto;max-height:190px;object-fit:contain;flex:0 0 auto;align-self:flex-end}
+.iu p{position:relative;background:#fff;color:var(--sen);border:var(--waku);border-radius:16px;padding:13px 15px;font-size:16.5px;line-height:1.6;flex:1;text-wrap:balance;word-break:auto-phrase}
+.iu p::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border-left:var(--waku);border-bottom:var(--waku);transform:translateY(-50%) rotate(45deg)}
+.iu.migi p::before{left:auto;right:-9px;border:0;border-right:var(--waku);border-top:var(--waku)}
+.iu p b{color:var(--yoru)}
+.iri .iu{margin:18px 0 0}.kaiwa{margin:14px 0 18px}.kaiwa .iu{margin:0 0 6px}.kaiwa .iu p{font-size:18px}.kaiwa .iu:first-child img{width:112px}
+/* 足す物 */
+.tasumono{border-top:1.5px dashed #b9a893;padding:14px 0 8px;margin-top:10px}.tasumono h3{font-size:16.5px;margin-bottom:8px}
+.tasu1{border:var(--waku);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:8px}
+.tasu1>button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:none;padding:12px 14px;font-weight:700;text-align:left;min-height:50px}.tasu1>button b{white-space:nowrap;font-size:17px}
+.tasu1 small{display:block;font-weight:500;font-size:12.5px}
+.kazu .futa{display:block;font-size:clamp(20px,6vw,26px);white-space:nowrap}.kazu .futa small{display:block;white-space:normal;font:700 14px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--sumi,#241f33);margin-top:4px}
+.tasumono .shirushi{margin-top:12px}
+.hirosa{border-top:1.5px dashed #b9a893;padding:14px 0 10px;margin-top:10px;clear:both}.hirosa h3{font-size:17px}.hirosa>div{display:grid;gap:8px;margin-top:8px}.hirosa button{display:flex;justify-content:space-between;align-items:center;border:var(--waku);border-radius:10px;background:#fff;font-weight:700;padding:9px 14px;min-height:48px}.hirosa button b{font-size:17px}.hirosa [aria-pressed=true]{background:var(--yoru);color:#fff;border-color:var(--yoru)}
+.harai{border-top:1.5px dashed #b9a893;padding-top:14px}.harai legend{float:left;width:100%;font-size:17px;font-weight:700;margin-bottom:8px}.harai legend+*{clear:both}
+.shirushi{display:flex;align-items:center;gap:12px;border:var(--waku);border-radius:10px;background:#fff;font-weight:700;padding:9px 14px;min-height:48px;margin-bottom:8px}.shirushi input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--yoru)}
+.tasu1.on>button{background:var(--yoru);color:#fff}
+.iu>p{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.shirabe{margin:0 0 8px}.shirabe summary{font-weight:700;padding:8px 0;cursor:pointer}
+.kaishafuda{border-top:1.5px dashed #b9a893;padding:14px 0 12px;margin-top:10px}.kaishafuda h3{font-size:16.5px}.kaishafuda>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kaishafuda button{border:var(--waku);border-radius:10px;background:#fff;font-weight:700;padding:9px 13px;min-height:44px}
+.mayou{background:var(--kabe);border-radius:14px;padding:14px 16px 6px}.mayou>p{margin-bottom:8px}
+.hashi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.hashi p{background:#fff;border-radius:10px;padding:10px 12px;line-height:1.45}.hashi small{display:block;font-size:13px}.hashi b{font-size:20px;color:var(--yoru)}
+.naka2{padding:0;text-align:left}
+/* 書類の写真 */
+.kakusu{border:var(--waku);border-radius:14px;padding:16px;margin:0 0 14px}
+.doui{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:14px;min-height:44px;cursor:pointer}.doui input{width:26px;height:26px;flex:0 0 auto;accent-color:var(--yoru)}
+[aria-disabled=true]{opacity:.45}
+.seikyu-link{padding:20px 0}.seikyu-link a,.dare a{color:var(--yoru);font-weight:700}
+.chui{font-size:13.5px;color:var(--usui);line-height:1.7}
+.iri .chui{margin-top:14px}
+.tome2{background:none;border:0;padding:8px 0;color:var(--yoru);font-weight:700;text-decoration:underline}
+/* 質問 */
+.susumi{height:6px;background:#e8e4f1}.susumi i{display:block;height:100%;background:var(--yuu);transition:width .3s}
+.modoru{background:none;border:0;padding:14px 0 6px;color:var(--yoru);font-weight:700}
+.toi h2{font-size:clamp(23px,6.6vw,30px);margin:4px 0 6px}
+.toi .setsu{color:var(--usui);margin-bottom:18px}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,label.mi{display:block;font-weight:900;font-size:17px;margin-bottom:8px;padding:0}
+.erabu{display:flex;flex-wrap:wrap;gap:8px}
+.erabu label{position:relative;cursor:pointer}
+.erabu input{position:absolute;opacity:0;inset:0}
+.erabu span{display:block;border:var(--waku);border-radius:10px;padding:10px 15px;font-weight:700;background:#fff}
+.erabu input:checked+span{background:var(--yoru);color:#fff;border-color:var(--yoru)}
+.erabu input:focus-visible+span{outline:3px solid var(--yuu);outline-offset:2px}
+.ire{width:100%;border:var(--waku);border-radius:10px;padding:12px 14px;background:#fff;min-height:50px;-webkit-appearance:none;appearance:none}
+select.ire{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23241d2e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.nen{display:flex;align-items:center;gap:14px}.nen output{font-family:"Dela Gothic One";font-size:26px;min-width:5.2em;text-align:right}
+input[type=range]{flex:1;min-width:0;accent-color:var(--yoru);height:36px}
+.shirase{background:var(--kabe);border-radius:12px;padding:14px 16px;margin:0 0 24px}
+.shirase b{font-size:19px}
+.tsugi{position:sticky;bottom:0;background:linear-gradient(#fff0,#fff 22%);padding:22px 0 calc(16px + env(safe-area-inset-bottom));z-index:3}
+.oku{display:block;width:100%;background:var(--yuu);border:0;border-radius:12px;padding:16px;font-weight:900;font-size:18px;text-align:center;text-decoration:none;color:var(--sen)}
+.oku.shiro{background:#fff;box-shadow:inset 0 0 0 2px var(--sen)}
+.oku.midori{background:var(--line);color:#fff}
+.oku+.oku{margin-top:10px}
+/* 跡の絵 */
+.ato{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:520px){.ato{grid-template-columns:repeat(3,1fr)}}
+.ato>div{border:var(--waku);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ato>div.on{border-color:var(--yoru);box-shadow:0 0 0 3px var(--yoru)}
+.ato button.e{border:0;background:none;padding:0;text-align:left;flex:1;display:flex;flex-direction:column;width:100%}
+.ato .p{aspect-ratio:4/3;width:100%;object-fit:cover;display:block;background:#fdeedd}
+.ato b{padding:9px 11px 10px;line-height:1.4;font-size:15px}
+.on b{background:var(--yoru);color:#fff;flex:1;width:100%}
+.kosu{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#fff}
+.kosu button{width:44px;height:44px;border-radius:50%;border:var(--waku);background:#fff;font-weight:900;font-size:20px;line-height:1}
+/* 結果 */
+.denpyo{background:var(--kabe);border:var(--waku);border-radius:16px;padding:20px 18px 6px;margin:10px 0 16px;position:relative}
+.denpyo .kazu{font-size:clamp(29px,9vw,44px);color:var(--yoru);margin:2px 0 6px}
+.soba{float:right;width:118px;margin:-6px -8px 4px 6px}
+.gyo{border-top:1.5px dashed #b9a893;padding:12px 0}
+.gyo>p:first-child{display:flex;justify-content:space-between;gap:12px;font-weight:900}
+.gyo>p:first-child span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.gyo .chui{margin-top:3px}.gyo>p:first-child span:only-child{white-space:normal}
+.ooya{display:grid;gap:12px;margin:12px 0 26px;padding:0;list-style:none}
+.ooya li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.ooya .p{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#fdeedd}
+section.b{padding:30px 0}
+section.b h2{font-size:clamp(21px,6vw,27px);margin-bottom:8px}
+/* 流れる部屋 */
+.heya{background:var(--yoru);color:#fff;padding:32px 0 34px}
+.heya .chui{color:#d9d6f3}
+.nagare{display:flex;gap:12px;overflow-x:auto;padding:18px 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nagare::-webkit-scrollbar{display:none}
+.nagare button{flex:0 0 auto;border:0;background:#fff;color:var(--sen);border-radius:14px;overflow:hidden;padding:0;text-align:left;display:block}
+.nagare img{width:270px;height:360px;display:block}
+.nagare span{display:block;padding:11px 13px 12px;font-weight:900;text-align:center;color:var(--yoru)}
+.nagare button{position:relative}.nagare em{position:absolute;left:0;bottom:47px;right:0;background:#b3261e;color:#fff;font-style:normal;font-weight:700;font-size:14px;text-align:center;padding:5px}
+.saga{padding:0 20px;max-width:600px;margin:auto}
+.ryou{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:16px 0 22px;padding:0;list-style:none}
+.ryou button{display:block;width:100%;height:100%;border:var(--waku);background:#fff;color:var(--sen);border-radius:12px;overflow:hidden;padding:0;text-align:left;line-height:1.5}
+.ryou img{display:block;width:100%;height:auto;aspect-ratio:3/4;background:var(--kabe)}.ryou span{display:block;padding:9px 10px 11px;font-size:14px}.ryou b{display:block;font-size:15px}
+.ryou .saki{color:#b3261e}.ryou small{color:var(--usui)}.ryou em{display:block;background:#b3261e;color:#fff;font-style:normal;font-weight:700;font-size:12.5px;padding:4px 8px;line-height:1.4}
+.zenbu{display:block;text-align:center;background:#fff;color:var(--yoru);border-radius:12px;padding:14px;font-weight:900;text-decoration:none;margin:0 0 14px}
+.tome{background:none;border:1.5px solid #fff;color:#fff;border-radius:8px;padding:7px 14px;font-weight:700;font-size:14px}
+dialog{border:0;padding:0;width:min(600px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:auto;color:var(--sen);overscroll-behavior:contain}
+dialog::backdrop{background:#1a1740cc}
+.shashin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#ece8f4}
+.shashin img{flex:0 0 100%;width:100%;height:min(74vw,440px);object-fit:contain;scroll-snap-align:center}
+.tojiru{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 8px 8px 20px;font-weight:900}
+.tojiru button{border:0;background:#fff;padding:10px 14px;font-weight:700;color:var(--yoru)}
+.sho{padding:18px 20px 0}.sho h2{font-size:23px}
+.sho .ne{font-size:19px;font-weight:900;margin:6px 0 12px}
+.sho .ne em{font-style:normal;background:var(--yuu);border-radius:6px;padding:2px 9px;font-size:15px;margin-left:6px;display:inline-block}
+dl{display:grid;grid-template-columns:6.5em 1fr;gap:7px 10px;margin:14px 0}
+dt{color:var(--usui)}dd{margin:0}
+ul.f{padding-left:1.2em;margin:8px 0 14px}ul.setu li+li{margin-top:12px}
+/* 文と表 */
+.bun{white-space:pre-wrap;border:var(--waku);border-radius:14px;padding:18px 16px;margin:6px 0 14px;line-height:1.85;overflow-wrap:anywhere;word-break:normal}
+.yaru{list-style:none;padding:0;margin:14px 0}
+.yaru li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:14px 0;border-top:1.5px solid #e4dfea}
+.yaru input{width:24px;height:24px;accent-color:var(--yoru);margin-top:3px}
+.yaru .hi{color:var(--yoru);font-weight:900;font-size:14px}
+.yaru label{font-weight:900;font-size:17px;display:block}
+.yaru a,.tasu a{color:var(--yoru);font-weight:700;display:inline-block;padding:5px 0}
+.yaru li:has(:checked) label{text-decoration:line-through;color:var(--usui)}
+.sei{border:var(--waku);border-radius:14px;padding:14px;margin-bottom:12px;display:grid;gap:10px}
+.sei .kesu{justify-self:end;background:none;border:0;color:var(--usui);text-decoration:underline;padding:8px}
+/* 結果 */
+.dare{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:16px 0 4px;line-height:1.6}.dare a{white-space:nowrap;padding:2px 0 8px}
+.haba{font-weight:700;margin-bottom:8px}.gyo .haba{font-size:14px;margin:0}
+.tashika{font-size:14px;margin-bottom:6px}.tashika b{background:var(--yoru);color:#fff;border-radius:6px;padding:2px 8px;margin-right:8px;white-space:nowrap}
+.modori{background:#fff;border-radius:8px;padding:8px 12px;margin:4px 0 10px;font-weight:700}
+.betsu{margin:8px 0}
+.denpyo .uchi{border-top:1.5px dashed #b9a893;padding:4px 0 6px;margin-top:10px}.uchi .gyo:first-of-type{border-top:0}
+.hiraku{border:var(--waku);border-radius:12px;padding:0 16px;margin:0 0 12px}.hiraku summary{padding:13px 0}.hiraku>div{padding:4px 0 14px}
+section.b>p{margin-bottom:12px}.kabe{margin-top:22px}
+.saisho{margin:26px 0}.saisho h2{font-size:clamp(21px,6vw,27px)}
+.kata4{display:grid;gap:8px;margin:12px 0}
+.kata4 button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:var(--waku);border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.4;min-height:62px}
+.kata4 .migi{text-align:right;flex:0 0 auto;max-width:48%}.kata4 small{display:block;font-weight:500;font-size:12.5px}.kata4 b{font-size:18px;font-weight:900}
+.kata4 [aria-pressed=true]{background:var(--yoru);color:#fff;border-color:var(--yoru)}
+.kata4 em{display:inline-block;font-style:normal;font-size:12px;background:var(--yuu);color:var(--sen);border-radius:5px;padding:1px 7px;margin-left:6px}
+.mado table{width:100%;border-collapse:collapse}.mado th,.mado td{text-align:left;padding:8px 0;border-top:1px solid #dccbb5;font-weight:500;vertical-align:top}.mado td{text-align:right}.mado table small{display:block;font-size:12.5px;color:var(--usui)}
+.shiki{background:var(--kabe);border-radius:12px;padding:16px 14px 1px;margin-bottom:12px}.shiki fieldset{margin-bottom:16px}
+.goukei{position:sticky;bottom:10px;z-index:4;margin:14px 0}
+.goukei:not(:empty){display:flex;justify-content:space-between;align-items:center;background:var(--yoru);color:#fff;border-radius:12px;padding:10px 18px}
+.goukei b{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;font-size:23px}
+.kata{font-size:18px;margin-bottom:10px}.kata b{background:var(--yoru);color:#fff;border-radius:6px;padding:3px 9px;margin:0 5px}
+.kazu.ji{font-size:26px}.kazu.chu{font-size:clamp(25px,7.6vw,38px)}.kazu span{display:inline-block}.modori small{display:block;font-size:14px;font-weight:500}.takai{font-weight:700;margin-bottom:8px}.takai b{font-size:20px}.takai small{display:block;font-size:14px;font-weight:500}
+.juuman{border:var(--waku);border-radius:14px;padding:16px;margin:18px 0 26px}.juuman h2{font-size:19px;margin:0 0 6px}.juuman p{margin-top:8px}
+.ato+.hoka{margin-top:12px}.hoka .ato{margin-top:12px}
+.oku small{display:block;font-size:12.5px;font-weight:500}
+.kikuhako{border:var(--waku);border-radius:14px;padding:16px;margin:0 0 20px}.kikuhako h2{font-size:20px;margin:0 0 4px}.kikuhako .koho{border-top:var(--waku);border-radius:10px;margin:10px 0}
+.chuui{margin:4px 0 14px}
+.denpyo .onaji{clear:both}
+.onaji{border-left:4px solid var(--yuu);padding-left:10px;margin-bottom:12px}
+.junbi{display:grid;gap:10px}.junbi>*{display:block;width:100%;text-align:left;text-decoration:none;color:var(--sen);background:#fff;border:var(--waku);border-radius:12px;padding:13px 16px;font-weight:900;font-size:17px;line-height:1.45}
+.junbi small{display:block;font-weight:500;font-size:14px;color:var(--usui)}
+.tejun{padding-left:1.5em;margin-bottom:26px}.tejun li{padding:8px 0}.tejun li::marker{font-weight:900;color:var(--yoru)}
+/* 管理会社 */
+.koho{list-style:none;padding:0;border:var(--waku);border-top:0;border-radius:0 0 10px 10px;overflow:hidden}
+.koho button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e4dfea;background:#fff;padding:11px 14px;min-height:48px;line-height:1.45}
+.koho small{display:block;color:var(--usui);font-size:13px}
+.mitsu{color:var(--line);font-weight:700;margin-top:6px}
+details{margin-top:8px}summary{color:var(--yoru);font-weight:700;padding:8px 0;cursor:pointer}
+.mado{background:var(--kabe);border:var(--waku);border-radius:16px;padding:18px;margin-bottom:26px}
+.mado h3{font-size:19px;line-height:1.4;margin-bottom:10px}.mado .den{font-size:21px;font-weight:900;color:var(--yoru);display:inline-block;padding:4px 0}
+.mado dd a{color:var(--yoru);font-weight:700}.mado fieldset{margin:12px 0 0}
+footer{background:#f4f1f8;padding:26px 0 40px;margin-top:20px}
+footer a,.shirase a{color:var(--yoru);font-weight:700}
+footer p+p{margin-top:8px}
+#oshirase{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--sen);color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;z-index:20;width:max-content;max-width:90vw}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.susumi i{transition:none}}
+@media print{body>*:not(#insatsu){display:none!important}#insatsu{display:block!important;white-space:pre-wrap;font:12pt/2 "Hiragino Mincho ProN",serif;padding:10mm}}
+</style><link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet"><style>/* 信頼できそうな版:白と深い緑。見出しは明朝、本文は読みやすいゴシック。線は細く、余白を広く */
+:root{--yoru:#0d4a43;--yoru2:#2c6a61;--yuu:#0d4a43;--kabe:#f0f5f3;--sen:#1c2b29;--usui:#566663;--line:#0d4a43;--waku:1px solid #b7c6c2}
+body{font-family:"BIZ UDPGothic","Hiragino Sans",sans-serif;font-weight:400;font-size:16px;line-height:1.85;color:var(--sen)}
+b,legend,label.mi,summary{font-weight:700}
+h1,h2,.goukei b{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif!important;font-weight:700;line-height:1.5;letter-spacing:.02em}
+.kazu,.nen output{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif!important;font-weight:800;letter-spacing:0}
+.iri{background:linear-gradient(#e3edea 0 430px,#fff 430px);color:var(--sen)}
+.iri .naka{padding-top:0}
+.iri .naka::before{content:"EXホーム 名古屋の賃貸";display:block;font-weight:700;font-size:14px;color:var(--yoru);padding:16px 0 14px;border-bottom:1px solid #b7c6c2;margin-bottom:26px}
+.atama{grid-template-columns:1fr 104px;align-items:start}.atama h1{font-size:clamp(28px,8.2vw,44px)}
+.atama img{width:104px;height:104px;object-fit:cover;object-position:50% 0;border-radius:50%;background:#fff;border:1px solid #b7c6c2;margin:4px 0 0;transform:none;align-self:start}
+.atama>div{min-width:0}.nani{margin:12px 0 24px;width:max-content;max-width:88vw}.nani b{color:var(--yoru)}
+#hajime{border-radius:8px;border:1px solid #b7c6c2;padding:26px 18px 22px;box-shadow:0 10px 30px -18px #0d4a4366}
+.erabu span,.ire,.oku,.shirushi,.hirosa button,.kaishafuda button,.tasu1,.zenbu,.hiraku,.junbi>*{border-radius:6px}
+.erabu span{font-weight:400}.erabu input:checked+span{font-weight:700}
+.oku{color:#fff;font-weight:700;font-size:17px}.oku.shiro{color:var(--yoru);box-shadow:inset 0 0 0 1px var(--yoru)}
+.kijun{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 8px;border-top:1px solid #b7c6c2;border-bottom:1px solid #b7c6c2}
+.kijun div{padding:14px 4px 14px 12px;border-left:1px solid #dbe4e1}.kijun div:first-child{border:0;padding-left:0}
+.kijun b{display:block;font:800 24px/1.3 "Shippori Mincho B1",serif;color:var(--yoru)}.kijun span{display:block;font-size:12.5px;line-height:1.55;color:var(--usui)}
+.moto{font-size:13.5px;color:var(--usui);margin-bottom:22px}
+.iu{align-items:center;gap:14px}.iu img,.kaiwa .iu:first-child img{width:72px;height:72px;max-height:none;object-fit:cover;object-position:50% 0;border-radius:50%;background:#e3edea;align-self:center}
+.iu p{border:0;background:#f0f5f3;border-radius:8px;font-size:16px;line-height:1.75;padding:13px 16px}.iu p::before{border:0!important;background:#f0f5f3}.kaiwa .iu p{font-size:16px}
+.heya{background:#f0f5f3;color:var(--sen);padding:46px 0}.heya .chui{color:var(--usui)}.heya .iu p,.heya .iu p::before{background:#fff}.heya .iu img{background:#dbe8e4}
+.nagare button{border-radius:6px;border:1px solid #b7c6c2}.nagare span{font-weight:700}.nagare em{background:#8a3324}
+.zenbu{border:1px solid var(--yoru);font-weight:700}.tome{border-color:var(--yoru2);color:var(--yoru)}
+.dare{border-bottom:1px solid #b7c6c2;padding:18px 0 12px;margin-bottom:18px}
+.denpyo{background:#fff;border:1px solid #b7c6c2;border-top:4px solid var(--yoru);border-radius:0 0 8px 8px;padding:22px 18px 10px}
+.soba{display:none}
+.denpyo .kazu{font-size:clamp(34px,10.5vw,52px);margin:6px 0 14px}.denpyo .kazu.ji{font-size:30px}.denpyo .kazu.chu{font-size:clamp(29px,8.6vw,42px)}
+.denpyo .kazu .futa{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:clamp(21px,6.2vw,30px);border-top:1px solid #dbe4e1;padding:10px 0}.kazu .futa small{font:400 14px/1.5 "BIZ UDPGothic",sans-serif;margin:0;color:var(--sen);max-width:9.5em}
+.tashika b{border-radius:4px;font-weight:700}
+.tasumono,.hirosa,.harai,.kaishafuda,.gyo,.denpyo .uchi{border-top:1px solid #dbe4e1}
+.onaji{border-left:0;background:#f0f5f3;border-radius:6px;padding:12px 14px;font-size:15px}
+section.b{padding:44px 0}section.b h2,.toi h2{font-size:clamp(23px,6.6vw,31px)}
+.gyo>p:first-child,.junbi>*,.oku,.yaru label,.tojiru{font-weight:700}
+.ato>div{border-radius:8px}.mado,.shirase,.shiki{border-radius:8px}
+.susumi i{background:var(--yoru2)}footer{background:#e3edea}
+</style></head><body>
+<main id="gamen"></main>
+<div class="heya" id="heya"></div>
+<div id="tsuzuki"></div>
+<div id="koukoku" class="naka"></div>
+<footer><div class="naka chui">
+<p><a href="#setsumei">このサイトでできることと、金額の出し方</a></p>
+<p><b>この目安について</b> 負担の分け方は<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html">国土交通省の原状回復ガイドライン</a>の考え方、掃除代は愛知の賃貸の募集に書かれた金額、傷の直し代は会社や公社が公式に出している単価など(どれも2026年12月に確認)で計算しています。国が決めた金額ではなく、ガイドラインに強制力はありません。実際の金額は、契約書と部屋の状態で変わります。</p>
+<p>契約書に特別な約束(特約)がある時は、そちらが優先されることがあります。もめている時は、消費者ホットライン<a href="tel:188">188</a>や弁護士に相談してください。EXホームは、金額の交渉や解約の代理はしません。</p>
+<p><b>入れた内容について</b> 入力した内容は、このスマホの中だけに残り、自動では送られません。LINEのボタンを押した時だけ、引っ越し予定日や建物の名前、間取りが送る文に入ります。送る前に消せます。書類の写真は、退去の金額と、解約の日を調べる以外には使いません。使い終わったら、すぐに消します。<span id="kazusetsu"></span></p><p><button class="tome2" data-act="zenkesu">入れた内容を全部消す</button></p>
+<p><b>運営</b> EXホーム(名古屋の賃貸の部屋探し)。このページでは、EXホームが紹介する部屋も案内しています。のせている管理会社や公社とは、関係のないページです。金額や連絡先のまちがいを見つけたら、公式LINEで教えてください。</p>
+</div></footer>
+<dialog id="shosai" aria-label="部屋の詳しい情報"></dialog>
+<div id="oshirase" role="status" hidden></div>
+<div id="insatsu" hidden></div>
+<script src="zenbu.js?v=8974a106"></script>
+<script>// 信頼できそうな版だけ、入口に「何を元にした金額か」を出す。数は表から数える
+{ const 出 = () => { const f = document.querySelector("#hajime"); if (!f || document.querySelector(".kijun")) return;
+  const 相 = 計算.相場, 募 = Object.values(相.掃除).reduce((a, x) => a + x[3], 0), 社 = Object.keys(相.会社).length;
+  f.insertAdjacentHTML("afterend", `<div class="kijun"><div><b>${募}件</b><span>愛知の募集に書かれた掃除代</span></div><div><b>${社}社</b><span>会社ごとの金額を調べた数</span></div><div><b>${会社表.length}か所</b><span>管理会社や窓口の連絡先</span></div></div><p class="moto">だれが払うかの分け方は、国土交通省のガイドラインを元にしています。</p>`); };
+  出(); new MutationObserver(出).observe(document.querySelector("#gamen"), { childList: true }); }
+</script></body></html>
