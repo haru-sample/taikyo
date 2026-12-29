@@ -456,6 +456,7 @@ function 窓口札() {
 const 多い跡 = ["yuka", "yabure", "yani", "pet"];
 const 今年 = 今日().getFullYear();
 const 選択 = (名, 物, 空) => `<select class="ire" id="i-${名}" name="${名}" aria-label="${空}"><option value="">${空}</option>${物.map(([v, t]) => `<option value="${v}" ${String(控え[名]) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+const 基準 = () => `<div class="kijun"><div><b>${Object.values(計算.相場.掃除).reduce((a, x) => a + x[3], 0)}件</b><span>愛知の募集に書かれた掃除代</span></div><div><b>${Object.keys(計算.相場.会社).length}社</b><span>会社ごとの金額を調べた数</span></div><div><b>${会社表.length}か所</b><span>管理会社や窓口の連絡先</span></div></div><p class="moto">だれが払うかの分け方は、国土交通省のガイドラインを元にしています。</p>`;
 const 画面 = {
   "": () => `<div class="iri"><div class="naka"><div class="atama"><div><h1>今の部屋、<br>出る時いくら?</h1><p class="nani">3つ入れるだけで、<b>退去費用の目安</b>が分かる。</p></div><img src="img/ex-matta.webp" alt="家の頭をしたEXマン"></div>
     <form id="hajime" novalidate>
@@ -465,7 +466,7 @@ const 画面 = {
       <p class="tarinai" id="tarinai" role="alert" hidden></p>
       <button class="oku">退去費用を見る</button>
       <p class="chui">無料、登録なし。入れた内容は、このスマホの中だけに残ります。</p>
-    </form>${話す("ex-shorui", "契約書がなくても、<b>だいたいの金額</b>が出るよ。", 1)}</div></div>
+    </form>${基準()}${話す("ex-shorui", "契約書がなくても、<b>だいたいの金額</b>が出るよ。", 1)}</div></div>
     <div class="naka"><p class="seikyu-link">もう請求書が来ている人は、<a href="#seikyu">払う前に確かめる所を見る</a></p><p class="seikyu-link"><a href="#setsumei">このサイトでできることと、金額の出し方</a></p></div>`,
 
   kekka: () => `<div class="naka kekka"><div class="dare"><p><b>${字(控え.物件) || "今の部屋"}${控え.号室 ? ` ${字(控え.号室)}` : ""}</b><br><span id="dare2"></span></p><a href="#">入力を直す</a></div>
@@ -559,7 +560,7 @@ function 金を描く() {
     </div>
     ${違約札()}
     ${r.公 ? "" : `<details class="hiraku"><summary>もっと高くなるのは、こんな時</summary><div><ul class="f"><li>たばこやペットのにおいで、部屋ぜんぶの壁紙を張り替える</li><li>床や壁に、大きな傷がいくつもある</li><li>1年や2年たつ前に出て、違約金がかかる</li><li>エアコンが2台以上ある(1台ごとに約${万(計算.相場.エアコン[0])}〜${万(計算.相場.エアコン[2])})</li></ul><p>当てはまる人は、下の「傷や汚れはある?」の絵を押すと、自分の場合の金額が出ます。</p></div></details>`}`;
-  $("#goukei").innerHTML = 傷.length ? `<span>今の目安</span><b>${金額字(r)}</b>` : "";
+  $("#goukei").innerHTML = 傷.length ? `<span>今の目安</span><b${r.両方 ? ' class="ni"' : ""}>${金額字(r).replace("、", "<br>")}</b>` : "";
 }
 const 続き = () => `<div class="naka kekka"><div id="mado">${窓口札()}</div>
     <section class="b kakutei" id="kakutei"><h2>書類の写真で、契約どおりの金額に</h2>${話す("ex-shorui", "写真を送ってくれたら、<b>書いてある金額のまま</b>出すよ!", 1)}
@@ -589,7 +590,7 @@ const 続き = () => `<div class="naka kekka"><div id="mado">${窓口札()}</div
 const 改定前 = (r) => { const m = r.改定?.match(/(\d{4})年(\d+)月/); return !!m && !["金額", "なし", "最初"].includes(最初の分().掃除) && Number(控え.入居年) * 12 + (Number(控え.入居月) || 1) < m[1] * 12 + Number(m[2]); };
 const 金額字 = (r) => {
   const 傷 = r.行.some((g) => g.傷), 額 = r.高 === 0 ? (r.多め ? `0〜${万(r.多め)}` : "0円〜") : r.低 === r.高 && !([2, 4].includes(r.種) && (r.掃件 === 1 || r.超)) ? 円(r.高) : r.幅で || r.社幅 || (r.段.length > 1 && !額に("広さ") && r.低 !== r.高 && 控え.掃除 !== "金額") ? `約${万(r.低).replace("万円", "万")}〜${万(r.高)}` : `約${万(r.中)}${r.超 ? "から" : ""}`;
-  if (r.両方) { const 傷額 = r.行.filter((g) => g.傷 || g.名.startsWith("エアコン") || /^(鍵|契約書のほか)/.test(g.名)).reduce((s, g) => s + g.中, 0); return `掃除代を払った人${傷額 ? (傷 ? `約${万(傷額)}` : 円(傷額)) : "0円"}、まだの人${額}`; }
+  if (r.両方) { const 傷額 = r.行.filter((g) => g.傷 || g.名.startsWith("エアコン") || /^(鍵|契約書のほか)/.test(g.名)).reduce((s, g) => s + g.中, 0); return `掃除代を払った人 ${傷額 ? (傷 ? `約${万(傷額)}` : 円(傷額)) : "0円"}、まだの人 ${額}`; }
   if (r.月分) return `家賃の${r.月分[0]}〜${r.月分[1]}か月分${傷 ? ` + ${額}` : ""}`;
   return r.公 === "不明" ? (傷 ? `${額} + 窓口で確認` : "窓口で確認") : 額;
 };
@@ -718,17 +719,17 @@ function 詳しく(鍵) {
 async function 結果の画像() {
   const r = 結果(), c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const x = c.getContext("2d");
   const 違 = 今の違約(), 違字 = 違 ? `違約金が別に、家賃${違.低 === 違.高 ? 違.高 : `${違.低}〜${違.高}`}か月分かかることがあります` : ""; const 添 = [違字, r.両方 && "入居の時に掃除代を払ったかで、変わります", r.別.length || r.公 === "不明" ? "このほかに、かかるお金があるかもしれません" : r.多め > r.高 && r.高 > 0 ? `契約や部屋の状態によっては、約${万(r.多め)}` : ""].filter(Boolean).slice(0, 2);
-  const 要る = 金額字(r) + 添.join("") + "わたしの退去費用目安約0123456789.,万円〜ほぼ" + 計算.跡.map((t) => t.名).join("") + "→大家さん側が多い事前チェックEXホーム相場と国の考え方での計算です掃除代修繕費傷の直しが高めで、と鍵の交換エアコン1台も払う契約ならこのほかに、お金があるかもしれません工事代などがかかることがあります契約書しだい住んで年半未満以上、・RKDLex_home@インスタ()";
-  await Promise.all([document.fonts.load('62px "Dela Gothic One"', 要る), ...[500, 700, 900].map((w) => document.fonts.load(`${w} 40px "Zen Kaku Gothic New"`, 要る))]).catch(() => { }); const 人 = new Image(); 人.src = "img/ex-shorui.webp"; await 人.decode();
-  const 題 = '"Dela Gothic One",sans-serif', 文 = '"Zen Kaku Gothic New",sans-serif', 大 = 金額字(r);
-  x.fillStyle = "#2d2a68"; x.fillRect(0, 0, 1080, 1350); x.fillStyle = "#fff"; x.font = `62px ${題}`; x.fillText("わたしの退去費用の目安", 80, 160);
-  x.fillStyle = "#f58b63"; let s = 120; do { x.font = `${s}px ${題}`; s -= 4; } while (x.measureText(大).width > 920); x.fillText(大, 80, 310);
-  x.fillStyle = "#fff"; x.font = `700 40px ${文}`;
+  const 要る = 金額字(r) + 添.join("") + "わたしの退去費用目安掃除代を払った人まだの人約0123456789.,万円〜ほぼ" + 計算.跡.map((t) => t.名).join("") + "→大家さん側が多い事前チェックEXホーム相場と国の考え方での計算です掃除代修繕費傷の直しが高めで、と鍵の交換エアコン1台も払う契約ならこのほかに、お金があるかもしれません工事代などがかかることがあります契約書しだい住んで年半未満以上、・RKDLex_home@インスタ()";
+  await Promise.all([document.fonts.load('800 62px "Shippori Mincho B1"', 要る), ...[400, 700].map((w) => document.fonts.load(`${w} 40px "BIZ UDPGothic"`, 要る))]).catch(() => { }); const 人 = new Image(); 人.src = "img/ex-shorui.webp"; await 人.decode();
+  const 題 = '"Shippori Mincho B1",serif', 文 = '"BIZ UDPGothic",sans-serif', 大 = 金額字(r);
+  x.fillStyle = "#e3edea"; x.fillRect(0, 0, 1080, 1350); x.fillStyle = "#0d4a43"; x.fillRect(0, 0, 1080, 18); x.fillStyle = "#1c2b29"; x.font = `800 58px ${題}`; x.fillText("わたしの退去費用の目安", 80, 160);
+  x.fillStyle = "#0d4a43"; const 段 = r.両方 ? 大.split("、") : [大]; let s = r.両方 ? 72 : 120; do { x.font = `800 ${s}px ${題}`; s -= 4; } while (段.some((t) => x.measureText(t).width > 920)); 段.forEach((t, i) => x.fillText(t, 80, r.両方 ? 256 + i * 80 : 310));
+  x.fillStyle = "#1c2b29"; x.font = `700 40px ${文}`;
   const 年 = `${控え.間取り}、住んで${月字(住んだ月())}`; x.fillText(年, 80, 400);
   x.font = `700 36px ${文}`; 添.forEach((t, i) => { let s = 36; while (s > 24 && (x.font = `700 ${s}px ${文}`, x.measureText(t).width > 920)) s -= 2; x.fillText(t, 80, 458 + i * 52); }); x.font = `700 40px ${文}`;
   r.大家.slice(0, 3).forEach((t, i) => x.fillText(`${t.名} → 大家さん側が多い`, 80, 590 + i * 62));
   const h = 620, w = 人.width * h / 人.height; x.drawImage(人, 1080 - w - 10, 1350 - h, w, h);
-  x.font = `900 44px ${文}`; x.fillText("退去費用 事前チェック", 80, 1190); x.font = `500 30px ${文}`; x.fillText("EXホーム(インスタ @ex_home_ex)", 80, 1240); x.fillText("相場と国の考え方での計算です", 80, 1285);
+  x.font = `700 44px ${文}`; x.fillText("退去費用 事前チェック", 80, 1190); x.font = `400 30px ${文}`; x.fillText("EXホーム(インスタ @ex_home_ex)", 80, 1240); x.fillText("相場と国の考え方での計算です", 80, 1285);
   const b = await new Promise((k) => c.toBlob(k, "image/png")), f = new File([b], "taikyo.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [f] }) && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   保存(b, "退去費用の目安.png"); 知らせる("画像を保存しました");
