@@ -228,7 +228,7 @@ h1,h2,.goukei b{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif!im
 .denpyo{background:#fff;border:1px solid #b7c6c2;border-top:4px solid var(--yoru);border-radius:0 0 8px 8px;padding:22px 18px 10px}
 .soba{display:none}
 .denpyo .kazu{font-size:clamp(34px,10.5vw,52px);margin:6px 0 14px}.denpyo .kazu.ji{font-size:30px}.denpyo .kazu.chu{font-size:clamp(29px,8.6vw,42px)}
-.denpyo .kazu .futa{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:clamp(21px,6.2vw,30px);border-top:1px solid #dbe4e1;padding:10px 0}.kazu .futa small{font:400 14px/1.5 "BIZ UDPGothic",sans-serif;margin:0;color:var(--sen);max-width:9.5em}
+.denpyo .kazu .futa{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:clamp(18px,5.6vw,28px);border-top:1px solid #dbe4e1;padding:10px 0}.kazu .futa small{font:400 14px/1.5 "BIZ UDPGothic",sans-serif;margin:0;color:var(--sen);max-width:9.5em}
 .tashika b{border-radius:4px;font-weight:700}
 .tasumono,.hirosa,.harai,.kaishafuda,.gyo,.denpyo .uchi{border-top:1px solid #dbe4e1}
 .onaji{border-left:0;background:#f0f5f3;border-radius:6px;padding:12px 14px;font-size:15px}
@@ -251,6 +251,11 @@ section.b{padding:44px 0}section.b h2,.toi h2{font-size:clamp(23px,6.6vw,31px)}
 .sho .ne em,.kata4 em{background:#e3edea;color:var(--yoru)}.shashin{background:#e3edea}.ato .p,.ooya .p{background:#f0f5f3}
 #tsuzuki{padding-top:28px}#tsuzuki:empty{padding:0}
 .goukei span{white-space:nowrap;font-size:14px}.goukei:not(:empty){gap:12px}.goukei b{text-align:right}.goukei b.ni{font-size:clamp(14.5px,4.2vw,19px);line-height:1.55}
+/* 先に払ったか、出る時に払うか */
+.haraikata{border-top:1px solid #dbe4e1;padding-top:16px;margin-top:14px}.haraikata h3{font-size:18px}.haraikata>.chui{margin-bottom:12px}
+.haraigyo{border:1px solid #c9d6d2;border-radius:8px;background:#fff;padding:12px 12px 12px;margin-bottom:10px}.haraigyo>p{margin:0}.haraigyo>p:first-child b{display:block;font-size:16.5px}.haraikata .tasumono,.haraikata>.shirushi{margin-top:0}.haraikata .harai{margin-bottom:0}.haraigyo>p:first-child span{font-weight:700;color:var(--yoru);font-size:15.5px}
+.haraigyo>[role=group]{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.haraigyo [data-itsu]{border:1px solid #9fb5af;border-radius:6px;background:#fff;color:inherit;font-weight:700;font-size:14px;line-height:1.35;min-height:52px;padding:6px 2px}.haraigyo [data-itsu][aria-pressed=true]{background:var(--yoru);border-color:var(--yoru);color:#fff}
+.haraigyo fieldset{margin:12px 0 0}.haraigyo .kosu{margin-top:10px}.haraikata .harai{border-top:0;padding-top:8px}
 </style></head><body>
 <main id="gamen"></main>
 <div class="heya" id="heya"></div>
@@ -266,5 +271,5 @@ section.b{padding:44px 0}section.b h2,.toi h2{font-size:clamp(23px,6.6vw,31px)}
 <dialog id="shosai" aria-label="部屋の詳しい情報"></dialog>
 <div id="oshirase" role="status" hidden></div>
 <div id="insatsu" hidden></div>
-<script src="zenbu.js?v=41ffa5a3"></script>
+<script src="zenbu.js?v=ccf0e28b"></script>
 </body></html>
